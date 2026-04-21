@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>CK · Private Wealth</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"><style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--black:#0a0a0a;--black2:#111111;--black3:#181818;--black4:#222222;--gold:#b8965a;--gold-light:#d4af7a;--gold-dim:#7a6140;--cream:#f0ebe3;--cream-dim:#a09485;--red:#c0392b;--green:#27ae60;--border:rgba(184,150,90,0.18);--border-sub:rgba(255,255,255,0.06);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,sans-serif}html,body{background:var(--black);color:var(--cream);font-family:var(--sans);font-size:13px;min-height:100vh;-webkit-font-smoothing:antialiased}::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-thumb{background:var(--black4);border-radius:3px}.topbar{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:56px}.tl{display:flex;align-items:center;gap:18px}.logo{width:34px;height:34px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:600;color:var(--black);flex-shrink:0}.brand{font-family:var(--serif);font-size:21px;color:var(--cream);letter-spacing:.05em}.tdiv{width:1px;height:22px;background:var(--border)}.tsub{font-size:12px;color:var(--cream-dim);letter-spacing:.02em}.tr{display:flex;align-items:center;gap:10px}.chip{display:flex;align-items:center;gap:8px;background:var(--black3);border:1px solid var(--border);border-radius:6px;padding:5px 12px;cursor:pointer;transition:border-color .2s}.chip:hover{border-color:var(--gold-dim)}.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}.chip .lbl{font-size:10px;color:var(--cream-dim);letter-spacing:.07em}.chip input{background:transparent;border:none;outline:none;color:var(--gold-light);font-family:var(--serif);font-size:16px;font-weight:500;width:54px;text-align:right;cursor:pointer}.tweaks{background:transparent;border:1px solid var(--border);color:var(--cream-dim);font-family:var(--sans);font-size:11px;letter-spacing:.07em;padding:6px 16px;border-radius:6px;cursor:pointer;transition:all .2s}.tweaks:hover{border-color:var(--gold-dim);color:var(--gold-light)}.strip{background:var(--black2);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.sdiv{writing-mode:vertical-rl;font-size:9px;letter-spacing:.18em;color:var(--gold-dim);padding:18px 12px;display:flex;align-items:center;text-transform:uppercase;border-right:1px solid var(--border);white-space:nowrap;flex-shrink:0}.ecard{flex-shrink:0;padding:16px 22px;cursor:pointer;border-right:1px solid var(--border-sub);border-bottom:3px solid transparent;transition:all .2s;min-width:155px;background:transparent;text-align:left}.ecard:hover{background:var(--black3);border-bottom-color:var(--gold-dim)}.ecard.active{background:var(--black3);border-bottom-color:var(--gold)}.eicon{width:18px;height:18px;border:1px solid var(--gold-dim);border-radius:3px;margin-bottom:9px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gold-dim)}.ecard.active .eicon{border-color:var(--gold);color:var(--gold)}.ename{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--cream);margin-bottom:3px;white-space:nowrap}.esub{font-size:10px;color:var(--cream-dim);white-space:nowrap}.vhdr{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border-sub);background:var(--black)}.bc{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.bc-cat{color:var(--gold-dim)}.bc-sep{color:var(--border)}.bc-name{font-family:var(--serif);font-size:19px;color:var(--cream);font-weight:400;text-transform:none;letter-spacing:.02em}.tabs{display:flex;gap:2px}.tbtn{background:transparent;border:none;font-family:var(--sans);font-size:11px;letter-spacing:.07em;color:var(--cream-dim);padding:7px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;text-transform:uppercase}.tbtn:hover{color:var(--cream)}.tbtn.active{color:var(--gold-light);border-bottom-color:var(--gold)}.content{padding:28px 32px 80px}.slabel{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:22px}.emeta{text-align:right;font-size:11px;color:var(--cream-dim);margin-bottom:14px;letter-spacing:.03em}.emeta span{color:var(--gold-light);font-family:var(--serif);font-size:14px}.plwrap{background:var(--black2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:26px}.pltbl{width:100%;border-collapse:collapse}.pltbl thead th{padding:11px 13px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);text-align:right;border-bottom:1px solid var(--border);background:var(--black3)}.pltbl thead th:first-child{text-align:left;padding-left:20px}.pltbl tbody td{padding:10px 13px;font-family:var(--serif);font-size:14px;text-align:right;color:var(--cream);border-bottom:1px solid var(--border-sub)}.pltbl tbody td:first-child{text-align:left;padding-left:20px;font-family:var(--sans);font-size:12px;color:var(--cream-dim)}.pltbl tbody tr:last-child td{border-bottom:none}.pltbl tbody tr:hover td{background:rgba(184,150,90,.04)}.neg{color:var(--red)!important}.divrow td{border-top:1px solid var(--border);padding-top:13px!important}.totrow td{background:var(--black3);font-weight:500}.totrow td:first-child{font-family:var(--sans);font-weight:600;color:var(--gold-light)}.ytd{color:var(--gold-light)!important;font-weight:500!important}.krow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}.kcard{background:var(--black2);border:1px solid var(--border);border-radius:10px;padding:22px 26px;transition:border-color .2s}.kcard:hover{border-color:var(--gold-dim)}.klbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:10px}.kval{font-family:var(--serif);font-size:34px;font-weight:300;color:var(--cream);margin-bottom:5px;line-height:1}.ksub{font-size:11px;color:var(--cream-dim)}.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ocard{background:var(--black2);border:1px solid var(--border);border-radius:10px;padding:22px}.octitle{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:16px}.orow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-sub)}.orow:last-child{border-bottom:none}.okey{font-size:12px;color:var(--cream-dim)}.oval{font-family:var(--serif);font-size:15px;color:var(--cream)}.oval.g{color:var(--gold-light)}.oval.r{color:var(--red)}.oval.gr{color:var(--green)}.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}.fcard{background:var(--black2);border:1px solid var(--border);border-radius:10px;padding:20px 22px}.fclbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px}.fcval{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--cream)}.fcsub{font-size:10px;color:var(--cream-dim);margin-top:4px}.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.arow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-sub)}.arow:last-child{border-bottom:none}.aname{font-size:12px;color:var(--cream-dim)}.aval{font-family:var(--serif);font-size:15px;color:var(--cream)}.atag{font-size:9px;letter-spacing:.1em;padding:2px 7px;border-radius:3px;text-transform:uppercase;margin-left:8px}.te{background:rgba(184,150,90,.15);color:var(--gold-light)}.tc{background:rgba(39,174,96,.12);color:#27ae60}.tp{background:rgba(52,152,219,.12);color:#3498db}.tv{background:rgba(155,89,182,.12);color:#9b59b6}.view{display:none}.view.active{display:block}.tc2{display:none}.tc2.active{display:block}.fab{position:fixed;bottom:28px;right:28px;z-index:200;width:50px;height:50px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(184,150,90,.45);transition:transform .2s,box-shadow .2s}.fab:hover{transform:scale(1.07);box-shadow:0 6px 32px rgba(184,150,90,.6)}.fab svg{width:20px;height:20px;fill:var(--black)}.cpanel{position:fixed;bottom:90px;right:28px;z-index:200;width:370px;background:var(--black2);border:1px solid var(--border);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.75);display:none;flex-direction:column;overflow:hidden;max-height:520px}.cpanel.open{display:flex}.chdr{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--black3)}.chl{display:flex;align-items:center;gap:10px}.cdot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.ctitle{font-family:var(--serif);font-size:16px;color:var(--cream)}.cpow{font-size:10px;color:var(--cream-dim)}.cclose{background:none;border:none;color:var(--cream-dim);cursor:pointer;font-size:20px;line-height:1;transition:color .2s;padding:0 2px}.cclose:hover{color:var(--cream)}.cbody{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}.cbody::-webkit-scrollbar{width:3px}.cbody::-webkit-scrollbar-thumb{background:var(--black4)}.cmsg{max-width:88%;padding:9px 13px;border-radius:10px;font-size:12px;line-height:1.55}.cmsg.a{background:var(--black3);color:var(--cream);border:1px solid var(--border-sub);align-self:flex-start}.cmsg.u{background:var(--gold);color:var(--black);align-self:flex-end;font-weight:500}.ckey{padding:14px;border-top:1px solid var(--border);background:var(--black3)}.ckey p{font-size:11px;color:var(--cream-dim);margin-bottom:9px;line-height:1.5}.ckey a{color:var(--gold-light);text-decoration:none}.ckinput{width:100%;background:var(--black2);border:1px solid var(--border);border-radius:6px;color:var(--cream);font-family:var(--sans);font-size:12px;padding:8px 11px;margin-bottom:7px;outline:none;transition:border-color .2s}.ckinput:focus{border-color:var(--gold-dim)}.cksave{width:100%;background:var(--gold);color:var(--black);border:none;border-radius:6px;padding:9px;font-family:var(--sans);font-size:12px;font-weight:600;cursor:pointer;letter-spacing:.04em;transition:background .2s}.cksave:hover{background:var(--gold-light)}.cinrow{padding:11px 14px;border-top:1px solid var(--border);display:flex;gap:7px;align-items:flex-end;background:var(--black3)}.cinput{flex:1;background:var(--black2);border:1px solid var(--border);border-radius:8px;color:var(--cream);font-family:var(--sans);font-size:12px;padding:8px 11px;outline:none;resize:none;min-height:36px;max-height:100px;line-height:1.4;transition:border-color .2s}.cinput:focus{border-color:var(--gold-dim)}.csend{width:34px;height:34px;border-radius:8px;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}.csend:hover{background:var(--gold-light)}.csend svg{width:14px;height:14px;fill:var(--black)}.chint{font-size:10px;color:var(--cream-dim);padding:0 14px 10px;text-align:center}</style></head><body>
+<header class="topbar"><div class="tl"><div class="logo">CK</div><span class="brand">CK</span><div class="tdiv"></div><span class="tsub">Chekku CK · Velora + 3 operating businesses</span></div><div class="tr"><div class="chip"><div class="dot"></div><span class="lbl">AED → INR</span><input type="number" id="inr" value="23.45" step="0.01"></div><div class="chip"><div class="dot"></div><span class="lbl">AED → SAR</span><input type="number" id="sar" value="1.020" step="0.001"></div><button class="tweaks">Tweaks</button></div></header>
+
+<nav class="strip">
+<div class="ecard active" onclick="go('group',this)"><div class="eicon">◎</div><div class="ename">CK Group</div><div class="esub">All entities · rolled up</div></div>
+<div class="sdiv">Operating Entities</div>
+<div class="ecard" onclick="go('velora',this)"><div class="eicon">◇</div><div class="ename">Velora Venture</div><div class="esub">GP + LP · 2/20/8</div></div>
+<div class="ecard" onclick="go('mobiles',this)"><div class="eicon">□</div><div class="ename">CK Mobiles</div><div class="esub">Operator · 60% equity</div></div>
+<div class="ecard" onclick="go('detergent',this)"><div class="eicon">□</div><div class="ename">CK Detergent</div><div class="esub">Operator · 55% equity</div></div>
+<div class="ecard" onclick="go('foodstuff',this)"><div class="eicon">□</div><div class="ename">CK Foodstuff</div><div class="esub">Operator · 50% equity</div></div>
+<div class="sdiv">Personal</div>
+<div class="ecard" onclick="go('personal',this)"><div class="eicon">○</div><div class="ename">Chekku CK</div><div class="esub">Your wealth · personal view</div></div>
+</nav>
+
+<div class="vhdr"><div class="bc"><span class="bc-cat" id="bcat">GROUP</span><span class="bc-sep">/</span><span class="bc-name" id="bname">CK Group Dashboard</span></div><div class="tabs" id="tabstrip"><button class="tbtn active" onclick="tab('pl',this)">P&amp;L</button><button class="tbtn" onclick="tab('ops',this)">Operations</button></div></div><div style="padding-bottom:80px">
+
+<!-- GROUP -->
+<div class="view active" id="v-group"><div class="content">
+<div class="slabel">Group Consolidated · FY 2025</div>
+<div class="tc2 active" id="t-group-pl">
+<div class="plwrap"><table class="pltbl"><thead><tr><th style="text-align:left;padding-left:20px">Entity</th><th>Revenue</th><th>Gross Profit</th><th>EBITDA</th><th>Net Profit</th><th>My Equity</th><th>My Share</th></tr></thead><tbody>
+<tr><td>CK Mobiles</td><td>48,20,000</td><td>14,46,000</td><td>8,46,000</td><td>5,62,000</td><td>60%</td><td class="ytd">3,37,200</td></tr>
+<tr><td>CK Detergent</td><td>36,50,000</td><td>10,58,500</td><td>5,90,500</td><td>3,80,000</td><td>55%</td><td class="ytd">2,09,000</td></tr>
+<tr><td>CK Foodstuff</td><td>31,34,614</td><td>10,65,768</td><td>4,65,768</td><td>1,72,881</td><td>50%</td><td class="ytd">86,440</td></tr>
+<tr class="totrow"><td>Group Total</td><td>1,16,04,614</td><td>35,70,268</td><td>19,02,268</td><td>11,14,881</td><td>—</td><td class="ytd">6,32,640</td></tr>
+</tbody></table></div>
+<div class="krow">
+<div class="kcard"><div class="klbl">Total Revenue · YTD</div><div class="kval">AED 1.16Cr</div><div class="ksub">Across 3 operating businesses</div></div>
+<div class="kcard"><div class="klbl">Combined EBITDA · YTD</div><div class="kval">AED 19.0L</div><div class="ksub">16.4% blended margin</div></div>
+<div class="kcard"><div class="klbl">My Total Equity Share · YTD</div><div class="kval">AED 6.33L</div><div class="ksub">Weighted across 60% / 55% / 50%</div></div>
+</div></div>
+<div class="tc2" id="t-group-ops"><div class="ogrid">
+<div class="ocard"><div class="octitle">Velora Capital Deployed</div>
+<div class="orow"><span class="okey">CK Mobiles</span><span class="oval g">AED 18,00,000</span></div>
+<div class="orow"><span class="okey">CK Detergent</span><span class="oval g">AED 12,00,000</span></div>
+<div class="orow"><span class="okey">CK Foodstuff</span><span class="oval g">AED 9,50,000</span></div>
+<div class="orow"><span class="okey">Total Deployed</span><span class="oval g">AED 39,50,000</span></div></div>
+<div class="ocard"><div class="octitle">Group Headcount</div>
+<div class="orow"><span class="okey">CK Mobiles</span><span class="oval">12 staff</span></div>
+<div class="orow"><span class="okey">CK Detergent</span><span class="oval">8 staff</span></div>
+<div class="orow"><span class="okey">CK Foodstuff</span><span class="oval">6 staff</span></div>
+<div class="orow"><span class="okey">Total</span><span class="oval">26 staff</span></div></div>
+</div></div>
+</div></div>
+<!-- VELORA -->
+<div class="view" id="v-velora"><div class="content">
+<div class="slabel">Fund · Velora Venture</div>
+<div class="tc2 active" id="t-velora-pl">
+<div class="fgrid">
+<div class="fcard"><div class="fclbl">AUM</div><div class="fcval">AED 60.0L</div><div class="fcsub">Total committed capital</div></div>
+<div class="fcard"><div class="fclbl">Capital Deployed</div><div class="fcval">AED 39.5L</div><div class="fcsub">65.8% of AUM</div></div>
+<div class="fcard"><div class="fclbl">Dry Powder</div><div class="fcval">AED 20.5L</div><div class="fcsub">Available for deployment</div></div>
+<div class="fcard"><div class="fclbl">Mgmt Fee · 2% p.a.</div><div class="fcval">AED 1.20L</div><div class="fcsub">Accrued YTD</div></div>
+<div class="fcard"><div class="fclbl">Hurdle Rate</div><div class="fcval">8%</div><div class="fcsub">LP preferred return threshold</div></div>
+<div class="fcard"><div class="fclbl">Carry · 20%</div><div class="fcval">AED 0</div><div class="fcsub">Accrues above 8% hurdle</div></div>
+</div>
+<div class="plwrap"><table class="pltbl"><thead><tr><th style="text-align:left;padding-left:20px">Portfolio Co.</th><th>Deployed</th><th>Q Return</th><th>YTD Return</th><th>IRR</th><th>Status</th></tr></thead><tbody>
+<tr><td>CK Mobiles</td><td>AED 18,00,000</td><td class="ytd">8.2%</td><td>14.6%</td><td>18.2%</td><td style="color:var(--green);font-size:11px">Active</td></tr>
+<tr><td>CK Detergent</td><td>AED 12,00,000</td><td class="ytd">6.8%</td><td>12.1%</td><td>15.4%</td><td style="color:var(--green);font-size:11px">Active</td></tr>
+<tr><td>CK Foodstuff</td><td>AED 9,50,000</td><td class="ytd">5.5%</td><td>9.8%</td><td>11.2%</td><td style="color:var(--green);font-size:11px">Active</td></tr>
+<tr class="totrow"><td>Total</td><td>AED 39,50,000</td><td class="ytd">6.8%</td><td>12.2%</td><td>15.0%</td><td>—</td></tr>
+</tbody></table></div>
+<div class="krow">
+<div class="kcard"><div class="klbl">GP Share (20% carry)</div><div class="kval">AED 0</div><div class="ksub">Hurdle not yet cleared</div></div>
+<div class="kcard"><div class="klbl">LP Distributions YTD</div><div class="kval">AED 4.80L</div><div class="ksub">Paid to limited partners</div></div>
+<div class="kcard"><div class="klbl">Blended Portfolio IRR</div><div class="kval">15.0%</div><div class="ksub">Across 3 portfolio companies</div></div>
+</div></div>
+<div class="tc2" id="t-velora-ops"><div class="ogrid">
+<div class="ocard"><div class="octitle">Inventory Financing Status</div>
+<div class="orow"><span class="okey">CK Mobiles — Facility</span><span class="oval g">AED 20,00,000</span></div>
+<div class="orow"><span class="okey">CK Mobiles — Drawn</span><span class="oval">AED 18,00,000</span></div>
+<div class="orow"><span class="okey">CK Detergent — Facility</span><span class="oval g">AED 15,00,000</span></div>
+<div class="orow"><span class="okey">CK Detergent — Drawn</span><span class="oval">AED 12,00,000</span></div>
+<div class="orow"><span class="okey">CK Foodstuff — Facility</span><span class="oval g">AED 12,00,000</span></div>
+<div class="orow"><span class="okey">CK Foodstuff — Drawn</span><span class="oval">AED 9,50,000</span></div>
+</div>
+<div class="ocard"><div class="octitle">Fund Schedule</div>
+<div class="orow"><span class="okey">Fund Vintage</span><span class="oval">2023</span></div>
+<div class="orow"><span class="okey">Investment Period</span><span class="oval">3 years</span></div>
+<div class="orow"><span class="okey">Fund Life</span><span class="oval">7 years</span></div>
+<div class="orow"><span class="okey">Next LP Report</span><span class="oval g">Jul 1, 2025</span></div>
+<div class="orow"><span class="okey">Next Distribution</span><span class="oval g">Jun 30, 2025</span></div>
+</div>
+</div></div>
+</div></div>
+<!-- CK MOBILES -->
+<div class="view" id="v-mobiles"><div class="content">
+<div class="slabel">Operating Business · CK Mobiles</div>
+<div class="emeta">Mobile phones · import + retail · my equity <span>60%</span></div>
+<div class="tc2 active" id="t-mobiles-pl">
+<div class="plwrap"><table class="pltbl"><thead><tr><th style="text-align:left;padding-left:20px">Line</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>YTD</th></tr></thead><tbody><tr><td>Revenue</td><td class="">4,20,000</td><td class="">4,38,000</td><td class="">4,15,000</td><td class="">4,51,000</td><td class="">4,67,000</td><td class="">4,42,000</td><td class="">4,80,000</td><td class="">4,95,000</td><td class="">4,70,000</td><td class="">4,55,000</td><td class="">4,78,000</td><td class="">5,09,000</td><td class="ytd ">55,20,000</td></tr><tr><td>COGS</td><td class="neg">−2,85,600</td><td class="neg">−2,97,840</td><td class="neg">−2,82,200</td><td class="neg">−3,06,680</td><td class="neg">−3,17,560</td><td class="neg">−3,00,560</td><td class="neg">−3,26,400</td><td class="neg">−3,36,600</td><td class="neg">−3,19,600</td><td class="neg">−3,09,400</td><td class="neg">−3,25,040</td><td class="neg">−3,46,120</td><td class="ytd neg">−37,53,600</td></tr><tr class="divrow totrow"><td>Gross profit</td><td class="">1,34,400</td><td class="">1,40,160</td><td class="">1,32,800</td><td class="">1,44,320</td><td class="">1,49,440</td><td class="">1,41,440</td><td class="">1,53,600</td><td class="">1,58,400</td><td class="">1,50,400</td><td class="">1,45,600</td><td class="">1,52,960</td><td class="">1,62,880</td><td class="ytd ">17,66,400</td></tr><tr><td>Staff cost</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="neg">−32,000</td><td class="ytd neg">−3,84,000</td></tr><tr><td>Opex</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="neg">−25,000</td><td class="ytd neg">−3,00,000</td></tr><tr class="divrow totrow"><td>EBITDA</td><td class="">77,400</td><td class="">83,160</td><td class="">75,800</td><td class="">87,320</td><td class="">92,440</td><td class="">84,440</td><td class="">96,600</td><td class="">1,01,400</td><td class="">93,400</td><td class="">88,600</td><td class="">95,960</td><td class="">1,05,880</td><td class="ytd ">10,82,400</td></tr><tr><td>My salary draw</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="neg">−12,000</td><td class="ytd neg">−1,44,000</td></tr><tr><td>My profit share</td><td class="neg">−46,440</td><td class="neg">−49,896</td><td class="neg">−45,480</td><td class="neg">−52,392</td><td class="neg">−55,464</td><td class="neg">−50,664</td><td class="neg">−57,960</td><td class="neg">−60,840</td><td class="neg">−56,040</td><td class="neg">−53,160</td><td class="neg">−57,576</td><td class="neg">−63,528</td><td class="ytd neg">−6,49,440</td></tr><tr class="divrow totrow"><td>Net profit</td><td class="">18,960</td><td class="">21,264</td><td class="">18,320</td><td class="">22,928</td><td class="">24,976</td><td class="">21,776</td><td class="">26,640</td><td class="">28,560</td><td class="">25,360</td><td class="">23,440</td><td class="">26,384</td><td class="">30,352</td><td class="ytd ">2,88,960</td></tr></tbody></table></div>
+<div class="krow">
+<div class="kcard"><div class="klbl">Gross Margin · YTD</div><div class="kval">32.0%</div><div class="ksub">On AED 55,20,000 revenue</div></div>
+<div class="kcard"><div class="klbl">Net Margin · YTD</div><div class="kval">5.2%</div><div class="ksub">AED 2,88,960 distributable</div></div>
+<div class="kcard"><div class="klbl">My Total Take · YTD</div><div class="kval">AED 4.81L</div><div class="ksub">Draw AED 1.44L · share AED 3.37L</div></div>
+</div></div>
+<div class="tc2" id="t-mobiles-ops"><div class="ogrid">
+<div class="ocard"><div class="octitle">Inventory Status</div>
+<div class="orow"><span class="okey">SKUs Active</span><span class="oval">284</span></div>
+<div class="orow"><span class="okey">Stock Value</span><span class="oval g">AED 8,40,000</span></div>
+<div class="orow"><span class="okey">Avg Days in Stock</span><span class="oval">22 days</span></div>
+<div class="orow"><span class="okey">Low Stock Alerts</span><span class="oval r">7 SKUs</span></div>
+<div class="orow"><span class="okey">Pending Orders</span><span class="oval">14 orders</span></div>
+</div>
+<div class="ocard"><div class="octitle">Operations KPIs</div>
+<div class="orow"><span class="okey">Monthly Sales Vol.</span><span class="oval">Avg 438 units</span></div>
+<div class="orow"><span class="okey">Avg Sale Price</span><span class="oval g">AED 1,095</span></div>
+<div class="orow"><span class="okey">Return Rate</span><span class="oval gr">2.1%</span></div>
+<div class="orow"><span class="okey">Velora Facility Used</span><span class="oval">AED 18,00,000</span></div>
+<div class="orow"><span class="okey">Staff Count</span><span class="oval">12</span></div>
+</div>
+</div></div>
+</div></div>
+
+<!-- CK DETERGENT -->
+<div class="view" id="v-detergent"><div class="content">
+<div class="slabel">Operating Business · CK Detergent</div>
+<div class="emeta">Detergent products · manufacturing + distribution · my equity <span>55%</span></div>
+<div class="tc2 active" id="t-detergent-pl">
+<div class="plwrap"><table class="pltbl"><thead><tr><th style="text-align:left;padding-left:20px">Line</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>YTD</th></tr></thead><tbody><tr><td>Revenue</td><td class="">3,10,000</td><td class="">3,28,000</td><td class="">3,05,000</td><td class="">3,42,000</td><td class="">3,58,000</td><td class="">3,30,000</td><td class="">3,75,000</td><td class="">3,89,000</td><td class="">3,62,000</td><td class="">3,45,000</td><td class="">3,68,000</td><td class="">4,02,000</td><td class="ytd ">42,14,000</td></tr><tr><td>COGS</td><td class="neg">−2,20,100</td><td class="neg">−2,32,880</td><td class="neg">−2,16,550</td><td class="neg">−2,42,820</td><td class="neg">−2,54,180</td><td class="neg">−2,34,300</td><td class="neg">−2,66,250</td><td class="neg">−2,76,190</td><td class="neg">−2,57,020</td><td class="neg">−2,44,950</td><td class="neg">−2,61,280</td><td class="neg">−2,85,420</td><td class="ytd neg">−29,91,940</td></tr><tr class="divrow totrow"><td>Gross profit</td><td class="">89,900</td><td class="">95,120</td><td class="">88,450</td><td class="">99,180</td><td class="">1,03,820</td><td class="">95,700</td><td class="">1,08,750</td><td class="">1,12,810</td><td class="">1,04,980</td><td class="">1,00,050</td><td class="">1,06,720</td><td class="">1,16,580</td><td class="ytd ">12,22,060</td></tr><tr><td>Staff cost</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="neg">−24,000</td><td class="ytd neg">−2,88,000</td></tr><tr><td>Opex</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="neg">−20,000</td><td class="ytd neg">−2,40,000</td></tr><tr class="divrow totrow"><td>EBITDA</td><td class="">45,900</td><td class="">51,120</td><td class="">44,450</td><td class="">55,180</td><td class="">59,820</td><td class="">51,700</td><td class="">64,750</td><td class="">68,810</td><td class="">60,980</td><td class="">56,050</td><td class="">62,720</td><td class="">72,580</td><td class="ytd ">6,94,060</td></tr><tr><td>My salary draw</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="ytd neg">−1,20,000</td></tr><tr><td>My profit share</td><td class="neg">−25,245</td><td class="neg">−28,116</td><td class="neg">−24,448</td><td class="neg">−30,349</td><td class="neg">−32,901</td><td class="neg">−28,435</td><td class="neg">−35,613</td><td class="neg">−37,846</td><td class="neg">−33,539</td><td class="neg">−30,828</td><td class="neg">−34,496</td><td class="neg">−39,919</td><td class="ytd neg">−3,81,735</td></tr><tr class="divrow totrow"><td>Net profit</td><td class="">10,655</td><td class="">13,004</td><td class="">10,002</td><td class="">14,831</td><td class="">16,919</td><td class="">13,265</td><td class="">19,137</td><td class="">20,964</td><td class="">17,441</td><td class="">15,222</td><td class="">18,224</td><td class="">22,661</td><td class="ytd ">1,92,325</td></tr></tbody></table></div>
+<div class="krow">
+<div class="kcard"><div class="klbl">Gross Margin · YTD</div><div class="kval">29.0%</div><div class="ksub">On AED 42,14,000 revenue</div></div>
+<div class="kcard"><div class="klbl">Net Margin · YTD</div><div class="kval">4.6%</div><div class="ksub">AED 1,92,325 distributable</div></div>
+<div class="kcard"><div class="klbl">My Total Take · YTD</div><div class="kval">AED 3.29L</div><div class="ksub">Draw AED 1.20L · share AED 2.09L</div></div>
+</div></div>
+<div class="tc2" id="t-detergent-ops"><div class="ogrid">
+<div class="ocard"><div class="octitle">Inventory Status</div>
+<div class="orow"><span class="okey">SKUs Active</span><span class="oval">62</span></div>
+<div class="orow"><span class="okey">Stock Value</span><span class="oval g">AED 5,20,000</span></div>
+<div class="orow"><span class="okey">Avg Days in Stock</span><span class="oval">34 days</span></div>
+<div class="orow"><span class="okey">Low Stock Alerts</span><span class="oval gr">0 SKUs</span></div>
+<div class="orow"><span class="okey">Pending Orders</span><span class="oval">8 orders</span></div>
+</div>
+<div class="ocard"><div class="octitle">Operations KPIs</div>
+<div class="orow"><span class="okey">Monthly Production</span><span class="oval">Avg 18,400 units</span></div>
+<div class="orow"><span class="okey">Avg Unit Price</span><span class="oval g">AED 18.50</span></div>
+<div class="orow"><span class="okey">Return Rate</span><span class="oval gr">0.8%</span></div>
+<div class="orow"><span class="okey">Velora Facility Used</span><span class="oval">AED 12,00,000</span></div>
+<div class="orow"><span class="okey">Staff Count</span><span class="oval">8</span></div>
+</div>
+</div></div>
+</div></div>
+<!-- CK FOODSTUFF -->
+<div class="view" id="v-foodstuff"><div class="content">
+<div class="slabel">Operating Business · CK Foodstuff</div>
+<div class="emeta">Frozen foodstuff · import + distribution · my equity <span>50%</span></div>
+<div class="tc2 active" id="t-foodstuff-pl">
+<div class="plwrap"><table class="pltbl"><thead><tr><th style="text-align:left;padding-left:20px">Line</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th><th>YTD</th></tr></thead><tbody><tr><td>Revenue</td><td class="">2,45,000</td><td class="">2,61,719</td><td class="">2,60,878</td><td class="">2,46,842</td><td class="">2,41,106</td><td class="">2,54,945</td><td class="">2,74,634</td><td class="">2,78,597</td><td class="">2,65,065</td><td class="">2,54,791</td><td class="">2,64,775</td><td class="">2,86,262</td><td class="ytd ">31,34,614</td></tr><tr><td>COGS</td><td class="neg">−1,61,700</td><td class="neg">−1,72,735</td><td class="neg">−1,72,179</td><td class="neg">−1,62,916</td><td class="neg">−1,59,130</td><td class="neg">−1,68,264</td><td class="neg">−1,81,258</td><td class="neg">−1,83,874</td><td class="neg">−1,74,943</td><td class="neg">−1,68,162</td><td class="neg">−1,74,752</td><td class="neg">−1,88,933</td><td class="ytd neg">−20,68,846</td></tr><tr class="divrow totrow"><td>Gross profit</td><td class="">83,300</td><td class="">88,984</td><td class="">88,699</td><td class="">83,926</td><td class="">81,976</td><td class="">86,681</td><td class="">93,376</td><td class="">94,723</td><td class="">90,122</td><td class="">86,629</td><td class="">90,023</td><td class="">97,329</td><td class="ytd ">10,65,768</td></tr><tr><td>Staff cost</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="neg">−28,000</td><td class="ytd neg">−3,36,000</td></tr><tr><td>Opex</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="neg">−22,000</td><td class="ytd neg">−2,64,000</td></tr><tr class="divrow totrow"><td>EBITDA</td><td class="">33,300</td><td class="">38,984</td><td class="">38,699</td><td class="">33,926</td><td class="">31,976</td><td class="">36,681</td><td class="">43,376</td><td class="">44,723</td><td class="">40,122</td><td class="">36,629</td><td class="">40,023</td><td class="">47,329</td><td class="ytd ">4,65,768</td></tr><tr><td>My salary draw</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="neg">−10,000</td><td class="ytd neg">−1,20,000</td></tr><tr><td>My profit share</td><td class="neg">−11,650</td><td class="neg">−14,492</td><td class="neg">−14,350</td><td class="neg">−11,963</td><td class="neg">−10,988</td><td class="neg">−13,341</td><td class="neg">−16,688</td><td class="neg">−17,362</td><td class="neg">−15,061</td><td class="neg">−13,315</td><td class="neg">−15,012</td><td class="neg">−18,665</td><td class="ytd neg">−1,72,887</td></tr><tr class="divrow totrow"><td>Net profit</td><td class="">11,650</td><td class="">14,492</td><td class="">14,349</td><td class="">11,963</td><td class="">10,988</td><td class="">13,340</td><td class="">16,688</td><td class="">17,361</td><td class="">15,061</td><td class="">13,314</td><td class="">15,011</td><td class="">18,664</td><td class="ytd ">1,72,881</td></tr></tbody></table></div>
+<div class="krow">
+<div class="kcard"><div class="klbl">Gross Margin · YTD</div><div class="kval">34.0%</div><div class="ksub">AED 31,34,614 revenue</div></div>
+<div class="kcard"><div class="klbl">Net Margin · YTD</div><div class="kval">5.5%</div><div class="ksub">AED 1,72,881 distributable</div></div>
+<div class="kcard"><div class="klbl">My Total Take · YTD</div><div class="kval">AED 2.93L</div><div class="ksub">Draw AED 1.20L · share AED 1.73L</div></div>
+</div></div>
+<div class="tc2" id="t-foodstuff-ops"><div class="ogrid">
+<div class="ocard"><div class="octitle">Inventory Status</div>
+<div class="orow"><span class="okey">SKUs Active</span><span class="oval">118</span></div>
+<div class="orow"><span class="okey">Stock Value (Cold)</span><span class="oval g">AED 4,80,000</span></div>
+<div class="orow"><span class="okey">Avg Days in Stock</span><span class="oval">18 days</span></div>
+<div class="orow"><span class="okey">Near-Expiry Alerts</span><span class="oval r">3 SKUs</span></div>
+<div class="orow"><span class="okey">Pending Shipments</span><span class="oval">2 containers</span></div>
+</div>
+<div class="ocard"><div class="octitle">Operations KPIs</div>
+<div class="orow"><span class="okey">Monthly Volume</span><span class="oval">Avg 9,200 kg</span></div>
+<div class="orow"><span class="okey">Avg Price/kg</span><span class="oval g">AED 28.20</span></div>
+<div class="orow"><span class="okey">Wastage Rate</span><span class="oval gr">1.4%</span></div>
+<div class="orow"><span class="okey">Velora Facility Used</span><span class="oval">AED 9,50,000</span></div>
+<div class="orow"><span class="okey">Staff Count</span><span class="oval">6</span></div>
+</div>
+</div></div>
+</div></div>
+
+<!-- PERSONAL -->
+<div class="view" id="v-personal"><div class="content">
+<div class="slabel">Personal Wealth · Chekku CK</div>
+<div class="tc2 active" id="t-personal-pl">
+<div class="wgrid">
+<div class="ocard"><div class="octitle">Assets</div>
+<div class="arow"><span class="aname">CK Mobiles equity (60%)<span class="atag te">Equity</span></span><span class="aval">AED 28,00,000</span></div>
+<div class="arow"><span class="aname">CK Detergent equity (55%)<span class="atag te">Equity</span></span><span class="aval">AED 18,50,000</span></div>
+<div class="arow"><span class="aname">CK Foodstuff equity (50%)<span class="atag te">Equity</span></span><span class="aval">AED 14,20,000</span></div>
+<div class="arow"><span class="aname">Velora Venture GP interest<span class="atag te">Equity</span></span><span class="aval">AED 8,00,000</span></div>
+<div class="arow"><span class="aname">Cash &amp; bank balances<span class="atag tc">Cash</span></span><span class="aval">AED 6,40,000</span></div>
+<div class="arow"><span class="aname">Residential property — Dubai<span class="atag tp">Property</span></span><span class="aval">AED 42,00,000</span></div>
+<div class="arow"><span class="aname">Vehicle<span class="atag tv">Vehicle</span></span><span class="aval">AED 1,80,000</span></div>
+</div>
+<div class="ocard"><div class="octitle">Net Worth Summary</div>
+<div class="orow"><span class="okey">Total Assets</span><span class="oval g">AED 1,18,90,000</span></div>
+<div class="orow"><span class="okey">Total Liabilities</span><span class="oval r">AED 12,00,000</span></div>
+<div class="orow"><span class="okey">Net Worth</span><span class="oval g">AED 1,06,90,000</span></div>
+<div class="orow"><span class="okey">Net Worth in INR</span><span class="oval" id="nw-inr">₹ 2,50,67,550</span></div>
+<div class="orow"><span class="okey">Equity as % of NW</span><span class="oval">64.3%</span></div>
+<div class="orow"><span class="okey">Property as % of NW</span><span class="oval">39.3%</span></div>
+</div>
+</div>
+<div class="krow" style="margin-top:18px">
+<div class="kcard"><div class="klbl">Net Worth</div><div class="kval">AED 1.07Cr</div><div class="ksub">As of Apr 2025</div></div>
+<div class="kcard"><div class="klbl">YTD Cashflow from Businesses</div><div class="kval">AED 11.03L</div><div class="ksub">Salary draws + profit shares</div></div>
+<div class="kcard"><div class="klbl">Annualised Yield on NW</div><div class="kval">10.3%</div><div class="ksub">Business income / net worth</div></div>
+</div>
+</div>
+<div class="tc2" id="t-personal-ops"><div class="ogrid">
+<div class="ocard"><div class="octitle">Monthly Cashflow</div>
+<div class="orow"><span class="okey">Salary draws (all entities)</span><span class="oval g">AED 32,000</span></div>
+<div class="orow"><span class="okey">Personal expenses</span><span class="oval r">AED −24,000</span></div>
+<div class="orow"><span class="okey">Rent / mortgage</span><span class="oval r">AED −8,500</span></div>
+<div class="orow"><span class="okey">Monthly surplus</span><span class="oval gr">AED −500</span></div>
+</div>
+<div class="ocard"><div class="octitle">Goals &amp; Milestones</div>
+<div class="orow"><span class="okey">Net worth target 2025</span><span class="oval g">AED 1.25Cr</span></div>
+<div class="orow"><span class="okey">Current progress</span><span class="oval">85.5%</span></div>
+<div class="orow"><span class="okey">Next fund close (Velora II)</span><span class="oval">Q1 2026</span></div>
+<div class="orow"><span class="okey">4th business target</span><span class="oval">Q3 2025</span></div>
+</div>
+</div></div>
+</div></div>
+
+</div>
+<!-- CHATBOT -->
+<button class="fab" id="fab" onclick="toggleChat()">
+<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+</button>
+
+<div class="cpanel" id="cpanel">
+<div class="chdr">
+<div class="chl"><div class="cdot"></div><span class="ctitle">CK Assistant</span></div>
+<div style="text-align:right"><div class="cpow">Powered by Claude</div></div>
+<button class="cclose" onclick="toggleChat()">×</button>
+</div>
+<div class="cbody" id="cbody">
+<div class="cmsg a">Welcome to CK. I have full context of your portfolio — ask me anything about your entities, P&L, or net worth.</div>
+</div>
+<div id="ckey-section">
+<div class="ckey">
+<p>Enter your Claude API key to enable the assistant. Your key is stored only in this browser and never leaves your device.</p>
+<p>Get a key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+<input class="ckinput" type="password" id="apikey" placeholder="sk-ant-..." />
+<button class="cksave" onclick="saveKey()">Save &amp; Start Chatting</button>
+</div>
+</div>
+<div id="cinput-section" style="display:none">
+<div class="chint">Claude has full context of your dashboard</div>
+<div class="cinrow">
+<textarea class="cinput" id="cmsg-input" placeholder="Ask about your portfolio, businesses, net worth..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+<button class="csend" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+</div>
+</div>
+</div>
+
+<script>
+// ── ENTITY + TAB NAVIGATION ──
+const entityMeta = {
+  group:     {cat:'GROUP',     name:'CK Group Dashboard'},
+  velora:    {cat:'FUND',      name:'Velora Venture'},
+  mobiles:   {cat:'CK MOBILES',  name:'CK Mobiles'},
+  detergent: {cat:'CK DETERGENT',name:'CK Detergent'},
+  foodstuff: {cat:'CK FOODSTUFF',name:'CK Foodstuff'},
+  personal:  {cat:'PERSONAL',  name:'Chekku CK'}
+};
+let curEntity = 'group';
+
+function go(id, el) {
+  document.querySelectorAll('.ecard').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('v-' + id).classList.add('active');
+  document.getElementById('bcat').textContent = entityMeta[id].cat;
+  document.getElementById('bname').textContent = entityMeta[id].name;
+  curEntity = id;
+  // reset to first tab
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tbtn')[0].classList.add('active');
+  document.querySelectorAll('#v-' + id + ' .tc2').forEach((t,i) => {
+    t.classList.toggle('active', i === 0);
+  });
+}
+
+function tab(name, el) {
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const view = document.getElementById('v-' + curEntity);
+  const tabs = view.querySelectorAll('.tc2');
+  tabs.forEach((t, i) => {
+    t.classList.toggle('active', (name === 'pl' && i === 0) || (name === 'ops' && i === 1));
+  });
+}
+
+// ── CHAT ──
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('cpanel').classList.toggle('open', chatOpen);
+  const key = localStorage.getItem('ck_api_key');
+  if (key) {
+    document.getElementById('ckey-section').style.display = 'none';
+    document.getElementById('cinput-section').style.display = 'block';
+  }
+}
+
+function saveKey() {
+  const k = document.getElementById('apikey').value.trim();
+  if (!k.startsWith('sk-ant-')) { alert('Please enter a valid Anthropic API key (starts with sk-ant-)'); return; }
+  localStorage.setItem('ck_api_key', k);
+  document.getElementById('ckey-section').style.display = 'none';
+  document.getElementById('cinput-section').style.display = 'block';
+  addMsg('assistant', 'API key saved. Ready to help with your CK portfolio.');
+}
+
+function addMsg(role, text) {
+  const b = document.getElementById('cbody');
+  const d = document.createElement('div');
+  d.className = 'cmsg ' + (role === 'assistant' ? 'a' : 'u');
+  d.textContent = text;
+  b.appendChild(d);
+  b.scrollTop = b.scrollHeight;
+}
+
+async function sendMsg() {
+  const inp = document.getElementById('cmsg-input');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  const key = localStorage.getItem('ck_api_key');
+  if (!key) { toggleChat(); return; }
+  inp.value = '';
+  addMsg('user', msg);
+  addMsg('assistant', '...');
+  const dots = document.getElementById('cbody').lastChild;
+  const context = `You are CK Assistant, the private wealth OS for Chekku CK. Entities: CK Group (rollup), Velora Venture (fund, GP+LP, 2/20/8, AUM AED 60L, deployed AED 39.5L), CK Mobiles (60% equity, Velora-financed), CK Detergent (55% equity, Velora-financed), CK Foodstuff (50% equity, Velora-financed, frozen foods import+distribution), Personal (net worth AED 1.07Cr). All figures are placeholder/fake. Currency: AED. Be concise, professional, and data-aware.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body: JSON.stringify({model:'claude-opus-4-5',max_tokens:512,system:context,messages:[{role:'user',content:msg}]})
+    });
+    const data = await res.json();
+    dots.textContent = data.content ? data.content[0].text : (data.error ? data.error.message : 'Error');
+  } catch(e) { dots.textContent = 'Error: ' + e.message; }
+}
+
+// Init key state
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('ck_api_key')) {
+    document.getElementById('ckey-section').style.display = 'none';
+    document.getElementById('cinput-section').style.display = 'block';
+  }
+  document.getElementById('inr').addEventListener('change', function() {
+    const nw = 10690000 * parseFloat(this.value);
+    document.getElementById('nw-inr').textContent = '₹ ' + Math.round(nw).toLocaleString('en-IN');
+  });
+});
+</script></body></html>
