@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wealth">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Wealth</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10); --good: #006300; --bad: #d03b3b;
+    --warn: #fab219;
+    --accent: #2a78d6;
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#4a3aa7; --s8:#e34948;
+    --liab: #898781;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10); --good: #0ca30c; --bad: #e66767;
+      --accent: #3987e5;
+      --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  header { padding: calc(12px + env(safe-area-inset-top)) 16px 8px; display: flex; align-items: baseline; justify-content: space-between; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .date { color: var(--muted); font-size: 13px; }
+  main { padding: 0 12px; max-width: 720px; margin: 0 auto; }
+  section.view { display: none; }
+  section.view.active { display: block; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; padding: 14px; margin: 10px 0; }
+  .card h2 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; }
+  .hero { font-size: 38px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+  .sub { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+  .delta-up { color: var(--good); } .delta-down { color: var(--bad); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; padding: 12px 14px; }
+  .tile .k { font-size: 12px; color: var(--muted); }
+  .tile .v { font-size: 21px; font-weight: 600; margin-top: 2px; }
+  .tile .n { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--grid); }
+  .row:first-of-type { border-top: 0; }
+  .row .name { flex: 1; min-width: 0; }
+  .row .name b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .name small { color: var(--muted); font-size: 12px; }
+  .row .amt { font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; }
+  .row .amt small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .group-h { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 14px 4px 4px; }
+  .stack { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--grid); }
+  .stack i { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 4px; border-top: 1px solid var(--grid); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; border-top: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px; }
+  table.nowrap td, table.nowrap th { white-space: nowrap; }
+  .drift-pos { color: var(--good); } .drift-neg { color: var(--bad); }
+  button, .btn { font: inherit; border: 1px solid var(--ring); background: var(--surface); color: var(--ink);
+    border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; }
+  button.danger { color: var(--bad); }
+  button.small { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .actions button { flex: 1; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; background: var(--surface); border-top: 1px solid var(--ring);
+    padding-bottom: env(safe-area-inset-bottom); }
+  nav button { flex: 1; border: 0; border-radius: 0; background: transparent; color: var(--muted); padding: 10px 0 8px; font-size: 12px; }
+  nav button.active { color: var(--accent); font-weight: 600; }
+  nav button svg { display: block; margin: 0 auto 2px; width: 22px; height: 22px; }
+  dialog { border: 0; border-radius: 16px; padding: 0; background: var(--surface); color: var(--ink); width: min(92vw, 420px); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog form { padding: 16px; }
+  dialog h3 { margin: 0 0 12px; font-size: 16px; }
+  label { display: block; font-size: 12px; color: var(--ink-2); margin: 10px 0 4px; }
+  input, select, textarea { font: inherit; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--ring);
+    background: var(--page); color: var(--ink); }
+  input[type=checkbox] { width: auto; }
+  .check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--ink); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .empty { color: var(--muted); text-align: center; padding: 24px 8px; font-size: 14px; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--ring);
+    border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.15); white-space: nowrap; display: none; }
+  .chart .tip b { display: block; font-size: 13px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .toast { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--ink); color: var(--page); padding: 8px 14px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Net worth</h1>
+  <span class="date" id="today"></span>
+</header>
+
+<main>
+  <!-- OVERVIEW -->
+  <section class="view active" id="view-overview">
+    <div class="card">
+      <h2>Net worth</h2>
+      <div class="hero" id="nw"></div>
+      <div class="sub" id="nw-delta"></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="k">Assets</div><div class="v" id="t-assets"></div><div class="n" id="t-assets-n"></div></div>
+      <div class="tile"><div class="k">Liabilities</div><div class="v" id="t-liab"></div><div class="n" id="t-liab-n"></div></div>
+      <div class="tile"><div class="k">Liquid runway</div><div class="v" id="t-runway"></div><div class="n" id="t-runway-n"></div></div>
+      <div class="tile"><div class="k">Savings rate</div><div class="v" id="t-save"></div><div class="n" id="t-save-n"></div></div>
+    </div>
+    <div class="card">
+      <h2>Allocation vs target</h2>
+      <div class="stack" id="alloc-bar"></div>
+      <div class="legend" id="alloc-legend"></div>
+      <table id="alloc-table" style="margin-top:10px"></table>
+      <div class="hint">Drift is actual minus target. Positive means overweight. Set targets in Settings.</div>
+    </div>
+    <div class="card">
+      <h2>Monthly ritual</h2>
+      <div class="sub" id="snap-status"></div>
+      <div class="actions">
+        <button class="primary" id="btn-snapshot">Take snapshot</button>
+        <button id="btn-go-holdings">Update values</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOLDINGS -->
+  <section class="view" id="view-holdings">
+    <div class="actions" style="margin-top:10px">
+      <button class="primary" id="btn-add-asset">+ Asset</button>
+      <button id="btn-add-liab">+ Liability</button>
+    </div>
+    <div id="holdings-list"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="view-history">
+    <div class="card">
+      <h2>Net worth over time</h2>
+      <div class="chart" id="nw-chart"></div>
+      <div class="hint" id="nw-chart-hint"></div>
+    </div>
+    <div class="card">
+      <h2>Snapshots</h2>
+      <div id="snap-table"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <h2>Basics</h2>
+      <label for="s-currency">Currency code</label>
+      <input id="s-currency" placeholder="AUD" maxlength="3" autocapitalize="characters">
+      <div class="two">
+        <div><label for="s-income">Monthly income (after tax)</label><input id="s-income" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="s-spend">Monthly spend</label><input id="s-spend" type="number" inputmode="decimal" min="0"></div>
+      </div>
+      <div class="hint">Runway = liquid assets ÷ monthly spend. Savings rate = (income − spend) ÷ income.</div>
+    </div>
+    <div class="card">
+      <h2>Target allocation (% of assets)</h2>
+      <div id="targets"></div>
+      <div class="hint" id="targets-sum"></div>
+    </div>
+    <div class="card">
+      <h2>Data</h2>
+      <div class="hint">Everything lives in this browser only. Export regularly. Import restores a previous export.</div>
+      <div class="actions">
+        <button id="btn-export">Export JSON</button>
+        <button id="btn-import">Import JSON</button>
+        <input type="file" id="file-import" accept="application/json" class="sr">
+      </div>
+      <div class="actions">
+        <button id="btn-sample">Load sample data</button>
+        <button class="danger" id="btn-wipe">Wipe everything</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-view="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</button>
+  <button data-view="holdings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Holdings</button>
+  <button data-view="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>History</button>
+  <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Settings</button>
+</nav>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlg-form">
+    <h3 id="dlg-title">Add asset</h3>
+    <label for="f-name">Name</label>
+    <input id="f-name" required placeholder="e.g. Brokerage, Home, Bitcoin">
+    <label for="f-cat">Category</label>
+    <select id="f-cat"></select>
+    <label for="f-value">Current value</label>
+    <input id="f-value" type="number" inputmode="decimal" step="any" min="0" required>
+    <label class="check" id="f-liquid-wrap"><input type="checkbox" id="f-liquid"> Liquid (can be cash within a week)</label>
+    <label for="f-note">Note</label>
+    <input id="f-note" placeholder="optional">
+    <div class="actions">
+      <button type="button" id="dlg-delete" class="danger">Delete</button>
+      <button type="button" id="dlg-cancel">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+// ---------- data ----------
+const KEY = 'wealth.v1';
+const ASSET_CATS = ['Cash', 'Investments', 'Retirement', 'Property', 'Crypto', 'Business', 'Other'];
+const LIAB_CATS = ['Mortgage', 'Loans', 'Credit cards', 'Other debt'];
+const SLOT = { Cash: 's1', Investments: 's2', Retirement: 's3', Property: 's4', Crypto: 's5', Business: 's6', Other: 's7' };
+const DEFAULT = () => ({
+  settings: { currency: 'AUD', monthlyIncome: 0, monthlySpend: 0, targets: {} },
+  holdings: [],
+  snapshots: []
+});
+let db = load();
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return DEFAULT();
+    const d = JSON.parse(raw);
+    return Object.assign(DEFAULT(), d, { settings: Object.assign(DEFAULT().settings, d.settings || {}) });
+  } catch (e) { return DEFAULT(); }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('Could not save (storage full?)'); } }
+const uid = () => Math.random().toString(36).slice(2, 10);
+const todayISO = () => new Date().toISOString().slice(0, 10);
+
+// ---------- calc ----------
+function totals(hs = db.holdings) {
+  const byCat = {};
+  let assets = 0, liabilities = 0, liquid = 0;
+  for (const h of hs) {
+    const v = Number(h.value) || 0;
+    byCat[h.cat] = (byCat[h.cat] || 0) + v;
+    if (h.liability) liabilities += v; else { assets += v; if (h.liquid) liquid += v; }
+  }
+  return { assets, liabilities, liquid, net: assets - liabilities, byCat };
+}
+function lastSnapshot() { return db.snapshots.length ? db.snapshots[db.snapshots.length - 1] : null; }
+function prevSnapshotBefore(date) {
+  const s = db.snapshots.filter(x => x.date < date);
+  return s.length ? s[s.length - 1] : null;
+}
+
+// ---------- format ----------
+function fmt(n, opts = {}) {
+  const cur = db.settings.currency || 'USD';
+  try {
+    return new Intl.NumberFormat(undefined, { style: 'currency', currency: cur, maximumFractionDigits: 0, ...opts }).format(n);
+  } catch (e) { return cur + ' ' + Math.round(n).toLocaleString(); }
+}
+function fmtSigned(n) { return (n >= 0 ? '+' : '−') + fmt(Math.abs(n)); }
+function pct(n, d = 0) { return (isFinite(n) ? n.toFixed(d) : '–') + '%'; }
+function fmtDate(iso) { const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: '2-digit' }); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); }
+const $ = id => document.getElementById(id);
+
+// ---------- render: overview ----------
+function renderOverview() {
+  const t = totals();
+  const s = db.settings;
+  $('nw').textContent = fmt(t.net);
+  const last = lastSnapshot();
+  const el = $('nw-delta');
+  if (last) {
+    const d = t.net - last.net;
+    const p = last.net ? (d / Math.abs(last.net)) * 100 : NaN;
+    el.innerHTML = `<span class="${d >= 0 ? 'delta-up' : 'delta-down'}">${d >= 0 ? '▲' : '▼'} ${fmtSigned(d)} (${pct(p, 1)})</span> since snapshot on ${fmtDate(last.date)}`;
+  } else el.textContent = 'No snapshot yet. Take one to start the history.';
+
+  $('t-assets').textContent = fmt(t.assets);
+  $('t-assets-n').textContent = `${fmt(t.liquid)} liquid (${pct(t.assets ? t.liquid / t.assets * 100 : 0)})`;
+  $('t-liab').textContent = fmt(t.liabilities);
+  $('t-liab-n').textContent = t.assets ? `Debt-to-assets ${pct(t.liabilities / t.assets * 100)}` : '';
+
+  if (s.monthlySpend > 0) {
+    const m = t.liquid / s.monthlySpend;
+    $('t-runway').textContent = m >= 120 ? '10y+' : m.toFixed(1) + ' mo';
+    $('t-runway-n').textContent = m < 3 ? 'Under 3 months. Thin.' : m < 6 ? 'Under 6 months.' : m < 24 ? 'Healthy.' : 'Cash drag? Consider deploying.';
+  } else { $('t-runway').textContent = '–'; $('t-runway-n').textContent = 'Set monthly spend in Settings'; }
+
+  if (s.monthlyIncome > 0) {
+    const r = (s.monthlyIncome - s.monthlySpend) / s.monthlyIncome * 100;
+    $('t-save').textContent = pct(r);
+    $('t-save-n').textContent = fmt(s.monthlyIncome - s.monthlySpend) + ' / month';
+  } else { $('t-save').textContent = '–'; $('t-save-n').textContent = 'Set income in Settings'; }
+
+  // allocation
+  const bar = $('alloc-bar'), leg = $('alloc-legend'), tbl = $('alloc-table');
+  bar.innerHTML = ''; leg.innerHTML = ''; tbl.innerHTML = '';
+  const cats = ASSET_CATS.filter(c => (t.byCat[c] || 0) > 0 || (s.targets[c] || 0) > 0);
+  if (!t.assets) { tbl.innerHTML = '<tr><td class="empty">Add holdings to see allocation.</td></tr>'; return; }
+  let rows = '<tr><th>Category</th><th class="num">Actual</th><th class="num">Target</th><th class="num">Drift</th></tr>';
+  for (const c of cats) {
+    const v = t.byCat[c] || 0, a = v / t.assets * 100, tg = Number(s.targets[c]) || 0, d = a - tg;
+    if (v > 0) {
+      const seg = document.createElement('i'); seg.style.flex = `${v} 0 0`; seg.style.background = `var(--${SLOT[c]})`; seg.title = `${c} ${pct(a)}`; bar.appendChild(seg);
+    }
+    leg.insertAdjacentHTML('beforeend', `<span><i class="swatch" style="background:var(--${SLOT[c]})"></i>${c} ${pct(a)}</span>`);
+    const driftCls = !tg || Math.abs(d) < 2 ? '' : d > 0 ? 'drift-pos' : 'drift-neg';
+    const driftAmt = tg ? ` <small style="color:var(--muted)">(${fmtSigned(v - tg / 100 * t.assets)})</small>` : '';
+    rows += `<tr><td><i class="swatch" style="display:inline-block;vertical-align:middle;margin-right:6px;background:var(--${SLOT[c]})"></i>${c}</td><td class="num">${pct(a)}</td><td class="num">${tg ? pct(tg) : '–'}</td><td class="num ${driftCls}">${tg ? (d >= 0 ? '+' : '') + d.toFixed(1) + ' pt' + driftAmt : '–'}</td></tr>`;
+  }
+  tbl.innerHTML = rows;
+
+  const st = $('snap-status');
+  if (!last) st.textContent = 'Snapshots freeze today’s totals so you can see the trend. Do it on the 1st of every month.';
+  else {
+    const days = Math.round((new Date(todayISO()) - new Date(last.date)) / 864e5);
+    st.textContent = days === 0 ? 'Snapshot taken today. Taking another replaces it.' : `Last snapshot ${days} day${days === 1 ? '' : 's'} ago (${fmtDate(last.date)}).` + (days >= 30 ? ' Time for a new one.' : '');
+  }
+}
+
+// ---------- render: holdings ----------
+function renderHoldings() {
+  const list = $('holdings-list');
+  list.innerHTML = '';
+  if (!db.holdings.length) { list.innerHTML = '<div class="empty">No holdings yet. Add every account, property, and debt you have. Rough numbers beat no numbers.</div>'; return; }
+  const t = totals();
+  const groups = [...ASSET_CATS.map(c => [c, false]), ...LIAB_CATS.map(c => [c, true])];
+  for (const [cat, isLiab] of groups) {
+    const hs = db.holdings.filter(h => h.cat === cat && !!h.liability === isLiab).sort((a, b) => b.value - a.value);
+    if (!hs.length) continue;
+    const sum = hs.reduce((a, h) => a + (Number(h.value) || 0), 0);
+    list.insertAdjacentHTML('beforeend', `<div class="group-h"><span>${cat}</span><span>${fmt(sum)}</span></div>`);
+    const card = document.createElement('div'); card.className = 'card'; card.style.marginTop = '0';
+    for (const h of hs) {
+      const share = isLiab ? '' : `${pct(t.assets ? h.value / t.assets * 100 : 0)} of assets`;
+      card.insertAdjacentHTML('beforeend', `<div class="row" data-id="${h.id}">
+        <i class="swatch" style="background:${isLiab ? 'var(--liab)' : 'var(--' + SLOT[cat] + ')'}"></i>
+        <div class="name"><b>${esc(h.name)}</b><small>${[h.liquid && !isLiab ? 'liquid' : '', esc(h.note || '')].filter(Boolean).join(' · ')}</small></div>
+        <div class="amt">${isLiab ? '−' : ''}${fmt(h.value)}<small>${share}</small></div></div>`);
+    }
+    list.appendChild(card);
+  }
+}
+
+// ---------- render: history ----------
+function renderHistory() {
+  const wrap = $('nw-chart'), hint = $('nw-chart-hint');
+  const snaps = db.snapshots;
+  wrap.innerHTML = '';
+  if (snaps.length < 2) {
+    wrap.innerHTML = `<div class="empty">${snaps.length ? 'One snapshot so far. The line starts at two.' : 'No snapshots yet. Take one from Overview.'}</div>`;
+    hint.textContent = '';
+  } else drawLine(wrap, snaps);
+
+  const tb = $('snap-table');
+  if (!snaps.length) { tb.innerHTML = ''; return; }
+  let rows = '<div class="scroll"><table class="nowrap"><tr><th>Date</th><th class="num">Net</th><th class="num">Change</th><th class="num">Assets</th><th class="num">Debt</th><th></th></tr>';
+  for (let i = snaps.length - 1; i >= 0; i--) {
+    const s = snaps[i], p = snaps[i - 1];
+    const d = p ? s.net - p.net : null;
+    rows += `<tr><td>${fmtDate(s.date)}</td><td class="num"><b>${fmt(s.net)}</b></td>
+      <td class="num ${d == null ? '' : d >= 0 ? 'delta-up' : 'delta-down'}">${d == null ? '–' : fmtSigned(d)}</td>
+      <td class="num">${fmt(s.assets)}</td><td class="num">${fmt(s.liabilities)}</td>
+      <td class="num"><button class="small" data-del-snap="${s.date}" aria-label="Delete snapshot">×</button></td></tr>`;
+  }
+  tb.innerHTML = rows + '</table></div>';
+  if (snaps.length >= 2) {
+    const first = snaps[0], last = snaps[snaps.length - 1];
+    const months = Math.max(1, (new Date(last.date) - new Date(first.date)) / (30.44 * 864e5));
+    hint.textContent = `${fmtSigned(last.net - first.net)} over ${months.toFixed(1)} months, about ${fmtSigned((last.net - first.net) / months)} per month.`;
+  }
+}
+
+function drawLine(wrap, snaps) {
+  // Draw at the container's real pixel width so text renders at true size on phones.
+  const W = Math.max(280, wrap.clientWidth || 360), H = 220, P = { l: 8, r: 8, t: 26, b: 26 };
+  const xs = snaps.map(s => new Date(s.date + 'T00:00:00').getTime());
+  const ys = snaps.map(s => s.net);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  // Zoom to the data range. A zero baseline flattens a year of progress into a line you cannot read.
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (y1 === y0) { y1 = y0 + Math.max(1, Math.abs(y0) * 0.05); y0 = y0 - Math.max(1, Math.abs(y0) * 0.05); }
+  const pad = (y1 - y0) * 0.12; y1 += pad; y0 -= pad;
+  const X = t => P.l + (t - x0) / (x1 - x0 || 1) * (W - P.l - P.r);
+  const Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (H - P.t - P.b);
+  // gridlines: 4 nice ticks
+  const ticks = niceTicks(y0, y1, 4);
+  let g = '';
+  for (const tv of ticks) g += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(tv)}" y2="${Y(tv)}" stroke="var(--grid)" stroke-width="1"/>` +
+    (Y(tv) < H - P.b - 14 ? `<text x="${P.l}" y="${Y(tv) - 4}" font-size="11" fill="var(--muted)">${compact(tv)}</text>` : '');
+  const path = xs.map((x, i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(' ');
+  const floor = H - P.b;
+  const area = path + ` L${X(xs[xs.length - 1]).toFixed(1)},${floor} L${X(xs[0]).toFixed(1)},${floor} Z`;
+  const xlab = [0, Math.floor((xs.length - 1) / 2), xs.length - 1].filter((v, i, a) => a.indexOf(v) === i)
+    .map(i => `<text x="${X(xs[i])}" y="${H - 8}" font-size="11" fill="var(--muted)" text-anchor="${i === 0 ? 'start' : i === xs.length - 1 ? 'end' : 'middle'}">${fmtDate(snaps[i].date)}</text>`).join('');
+  const last = snaps.length - 1;
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net worth over time">
+    ${g}
+    <line x1="${P.l}" x2="${W - P.r}" y1="${floor}" y2="${floor}" stroke="var(--axis)"/>
+    <path d="${area}" fill="var(--s1)" opacity=".10"/>
+    <path d="${path}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${X(xs[last])}" cy="${Y(ys[last])}" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+    <text x="${X(xs[last]) - 8}" y="${Y(ys[last]) - 10}" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="end">${fmt(ys[last])}</text>
+    ${xlab}
+    <g id="xh" style="display:none"><line y1="${P.t}" y2="${H - P.b}" stroke="var(--axis)" stroke-dasharray="3 3"/><circle r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+  </svg><div class="tip" id="tip"></div>`;
+  const svg = wrap.querySelector('svg'), xh = wrap.querySelector('#xh'), tip = wrap.querySelector('#tip');
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+    const fx = px / r.width * W;
+    let best = 0, bd = Infinity;
+    xs.forEach((x, i) => { const d = Math.abs(X(x) - fx); if (d < bd) { bd = d; best = i; } });
+    const cx = X(xs[best]), cy = Y(ys[best]);
+    xh.style.display = '';
+    xh.querySelector('line').setAttribute('x1', cx); xh.querySelector('line').setAttribute('x2', cx);
+    xh.querySelector('circle').setAttribute('cx', cx); xh.querySelector('circle').setAttribute('cy', cy);
+    const s = snaps[best], p = snaps[best - 1];
+    tip.innerHTML = `<b>${fmt(s.net)}</b>${fmtDate(s.date)}${p ? ` · <span class="${s.net - p.net >= 0 ? 'delta-up' : 'delta-down'}">${fmtSigned(s.net - p.net)}</span>` : ''}`;
+    tip.style.display = 'block';
+    const left = cx / W * r.width;
+    tip.style.left = Math.min(Math.max(0, left - tip.offsetWidth / 2), r.width - tip.offsetWidth) + 'px';
+    tip.style.top = Math.max(0, cy / H * r.height - tip.offsetHeight - 14) + 'px';
+  };
+  const leave = () => { xh.style.display = 'none'; tip.style.display = 'none'; };
+  svg.addEventListener('mousemove', move); svg.addEventListener('mouseleave', leave);
+  svg.addEventListener('touchstart', move, { passive: true }); svg.addEventListener('touchmove', move, { passive: true }); svg.addEventListener('touchend', leave);
+}
+function niceTicks(lo, hi, n) {
+  const span = hi - lo, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || mag * 10;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v); return out;
+}
+function compact(n) {
+  const a = Math.abs(n), sign = n < 0 ? '−' : '';
+  if (a >= 1e6) return sign + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M';
+  if (a >= 1e3) return sign + Math.round(a / 1e3) + 'k';
+  return sign + Math.round(a);
+}
+
+// ---------- render: settings ----------
+function renderSettings() {
+  const s = db.settings;
+  $('s-currency').value = s.currency; $('s-income').value = s.monthlyIncome || ''; $('s-spend').value = s.monthlySpend || '';
+  const tg = $('targets'); tg.innerHTML = '';
+  for (const c of ASSET_CATS) {
+    tg.insertAdjacentHTML('beforeend', `<div class="row"><i class="swatch" style="background:var(--${SLOT[c]})"></i><div class="name"><b>${c}</b></div>
+      <input type="number" inputmode="decimal" min="0" max="100" data-target="${c}" value="${s.targets[c] || ''}" placeholder="0" style="width:84px;text-align:right"></div>`);
+  }
+  targetsSum();
+}
+function targetsSum() {
+  const sum = ASSET_CATS.reduce((a, c) => a + (Number(db.settings.targets[c]) || 0), 0);
+  $('targets-sum').textContent = sum ? `Targets add up to ${sum}%${sum !== 100 ? ' (should be 100%)' : ''}.` : 'Leave blank to skip drift tracking.';
+}
+
+// ---------- render all ----------
+function render() {
+  $('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+  renderOverview(); renderHoldings(); renderHistory(); renderSettings();
+}
+
+// ---------- navigation ----------
+const TITLES = { overview: 'Net worth', holdings: 'Holdings', history: 'History', settings: 'Settings' };
+function show(view) {
+  document.querySelectorAll('section.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + view));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  $('title').textContent = TITLES[view];
+  if (view === 'history') renderHistory(); // chart needs a measurable width, which a hidden view doesn't have
+  try { localStorage.setItem(KEY + '.view', view); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+$('btn-go-holdings').addEventListener('click', () => show('holdings'));
+
+// ---------- holdings dialog ----------
+const dlg = $('dlg');
+let editing = null;
+function openDialog(h, liability) {
+  editing = h || null;
+  const isLiab = h ? !!h.liability : !!liability;
+  $('dlg-title').textContent = h ? 'Edit ' + (isLiab ? 'liability' : 'asset') : 'Add ' + (isLiab ? 'liability' : 'asset');
+  const sel = $('f-cat'); sel.innerHTML = (isLiab ? LIAB_CATS : ASSET_CATS).map(c => `<option>${c}</option>`).join('');
+  $('f-name').value = h ? h.name : ''; sel.value = h ? h.cat : (isLiab ? LIAB_CATS[0] : ASSET_CATS[0]);
+  $('f-value').value = h ? h.value : ''; $('f-liquid').checked = h ? !!h.liquid : !isLiab; $('f-note').value = h ? h.note || '' : '';
+  $('f-liquid-wrap').style.display = isLiab ? 'none' : '';
+  $('dlg-delete').style.display = h ? '' : 'none';
+  dlg.dataset.liab = isLiab ? '1' : '';
+  dlg.showModal();
+  setTimeout(() => (h ? $('f-value') : $('f-name')).focus(), 50);
+}
+$('btn-add-asset').addEventListener('click', () => openDialog(null, false));
+$('btn-add-liab').addEventListener('click', () => openDialog(null, true));
+$('dlg-cancel').addEventListener('click', () => dlg.close());
+$('dlg-delete').addEventListener('click', () => {
+  if (!editing || !confirm(`Delete "${editing.name}"?`)) return;
+  db.holdings = db.holdings.filter(x => x.id !== editing.id); save(); dlg.close(); render(); toast('Deleted');
+});
+$('dlg-form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const isLiab = dlg.dataset.liab === '1';
+  const rec = { id: editing ? editing.id : uid(), name: $('f-name').value.trim(), cat: $('f-cat').value,
+    value: Math.max(0, Number($('f-value').value) || 0), liability: isLiab, liquid: !isLiab && $('f-liquid').checked, note: $('f-note').value.trim() };
+  if (!rec.name) return;
+  if (editing) db.holdings = db.holdings.map(x => x.id === rec.id ? rec : x); else db.holdings.push(rec);
+  save(); dlg.close(); render(); toast('Saved');
+});
+$('holdings-list').addEventListener('click', ev => {
+  const row = ev.target.closest('.row[data-id]'); if (!row) return;
+  openDialog(db.holdings.find(h => h.id === row.dataset.id));
+});
+
+// ---------- snapshots ----------
+$('btn-snapshot').addEventListener('click', () => {
+  if (!db.holdings.length) { toast('Add holdings first'); return; }
+  const t = totals(), date = todayISO();
+  const snap = { date, assets: t.assets, liabilities: t.liabilities, liquid: t.liquid, net: t.net, byCat: t.byCat };
+  db.snapshots = db.snapshots.filter(s => s.date !== date).concat(snap).sort((a, b) => a.date.localeCompare(b.date));
+  save(); render(); toast('Snapshot saved');
+});
+$('snap-table').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-del-snap]'); if (!b) return;
+  if (!confirm('Delete snapshot from ' + fmtDate(b.dataset.delSnap) + '?')) return;
+  db.snapshots = db.snapshots.filter(s => s.date !== b.dataset.delSnap); save(); render();
+});
+
+// ---------- settings ----------
+$('s-currency').addEventListener('change', ev => { db.settings.currency = (ev.target.value.trim().toUpperCase() || 'USD').slice(0, 3); save(); render(); });
+$('s-income').addEventListener('change', ev => { db.settings.monthlyIncome = Math.max(0, Number(ev.target.value) || 0); save(); renderOverview(); });
+$('s-spend').addEventListener('change', ev => { db.settings.monthlySpend = Math.max(0, Number(ev.target.value) || 0); save(); renderOverview(); });
+$('targets').addEventListener('change', ev => {
+  const c = ev.target.dataset.target; if (!c) return;
+  const v = Number(ev.target.value); if (v > 0) db.settings.targets[c] = v; else delete db.settings.targets[c];
+  save(); targetsSum(); renderOverview();
+});
+$('btn-export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `wealth-${todayISO()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('btn-import').addEventListener('click', () => $('file-import').click());
+$('file-import').addEventListener('change', ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  f.text().then(txt => {
+    const d = JSON.parse(txt);
+    if (!d || !Array.isArray(d.holdings)) throw new Error('bad');
+    if (!confirm('Replace current data with this file?')) return;
+    db = Object.assign(DEFAULT(), d, { settings: Object.assign(DEFAULT().settings, d.settings || {}) }); save(); render(); toast('Imported');
+  }).catch(() => toast('Not a valid export')).finally(() => { ev.target.value = ''; });
+});
+$('btn-wipe').addEventListener('click', () => {
+  if (!confirm('Delete all holdings, snapshots and settings on this device?')) return;
+  db = DEFAULT(); save(); render(); toast('Wiped');
+});
+$('btn-sample').addEventListener('click', () => {
+  if (db.holdings.length && !confirm('Replace your data with sample data?')) return;
+  db = sample(); save(); render(); show('overview'); toast('Sample loaded');
+});
+function sample() {
+  const d = DEFAULT();
+  d.settings = { currency: 'AUD', monthlyIncome: 7800, monthlySpend: 4600, targets: { Cash: 10, Investments: 50, Retirement: 25, Crypto: 5, Property: 10 } };
+  d.holdings = [
+    { id: uid(), name: 'Everyday account', cat: 'Cash', value: 4200, liquid: true, note: '' },
+    { id: uid(), name: 'High-interest savings', cat: 'Cash', value: 18500, liquid: true, note: 'emergency fund' },
+    { id: uid(), name: 'Brokerage (ETFs)', cat: 'Investments', value: 61200, liquid: true, note: 'VAS/VGS' },
+    { id: uid(), name: 'Super', cat: 'Retirement', value: 48900, liquid: false, note: '' },
+    { id: uid(), name: 'Bitcoin', cat: 'Crypto', value: 9300, liquid: true, note: '' },
+    { id: uid(), name: 'Car', cat: 'Other', value: 12000, liquid: false, note: 'resale est.' },
+    { id: uid(), name: 'Credit card', cat: 'Credit cards', value: 1100, liability: true, note: 'paid monthly' },
+    { id: uid(), name: 'HECS', cat: 'Loans', value: 23400, liability: true, note: '' }
+  ];
+  const base = 92000; let net = base;
+  const start = new Date(); start.setMonth(start.getMonth() - 11); start.setDate(1);
+  for (let i = 0; i < 12; i++) {
+    const dt = new Date(start); dt.setMonth(start.getMonth() + i);
+    if (i) net += 2800 + Math.round((Math.sin(i * 1.7) * 2200));
+    const liab = 28000 - i * 300;
+    d.snapshots.push({ date: dt.toISOString().slice(0, 10), assets: net + liab, liabilities: liab, liquid: Math.round((net + liab) * 0.55), net, byCat: {} });
+  }
+  return d;
+}
+
+// ---------- boot ----------
+render();
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderHistory, 150); });
+try { const v = localStorage.getItem(KEY + '.view'); if (v && TITLES[v]) show(v); } catch (e) {}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
